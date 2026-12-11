@@ -12,7 +12,7 @@ pub const Nes = struct {
 
     pub fn init(self: *Nes) void {
         self.Cpu = .{
-            .memory = [_]u8{0} ** 2048,
+            .memory = @splat(0),
             .bus = &self.Bus,
         };
         self.Mapper = .{};
@@ -20,9 +20,9 @@ pub const Nes = struct {
         self.Bus.ppu_ptr = &self.Ppu;
         self.Bus.catridge_ptr = &self.Mapper;
         self.Ppu = .{
-            .nametable = [_]u8{0} ** 2048,
-            .oam = [_]u8{0} ** 256,
-            .pattern_table = [_]u8{0} ** 8192,
+            .nametable = @splat(0),
+            .oam = @splat(0),
+            .pattern_table = @splat(0),
             .cartridge = &self.Mapper,
         };
     }

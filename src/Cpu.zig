@@ -32,6 +32,8 @@ pub const Cpu = struct {
         self.cycles += cycles;
 
         self.wait_time.nanoseconds += @as(i96, cycles) * 559;
+        // self.wait_time.nanoseconds = 0;
+
         self.odd_cycle +%= @intCast(cycles % 2);
     }
 
